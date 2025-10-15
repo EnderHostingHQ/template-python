@@ -14,4 +14,9 @@ echo "Installing pre-commit and setting up hooks..."
 pip install pre-commit
 pre-commit install
 
+if [ -f "requirements.txt" ]; then
+  echo "Installing dependencies from requirements.txt..."
+  pip install -r requirements.txt
+fi
+
 echo "Dependencies installed and pre-commit hooks configured."

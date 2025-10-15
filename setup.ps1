@@ -13,4 +13,9 @@ Write-Host "Installing pre-commit and setting up hooks..." -ForegroundColor Yell
 pip install pre-commit
 pre-commit install
 
+if (-not (Test-Path ".venv")) {
+    Write-Host "Installing dependencies from requirements.txt..." -ForegroundColor Yellow
+    pip install -r requirements.txt
+}
+
 Write-Host "Dependencies installed and pre-commit hooks configured." -ForegroundColor Green

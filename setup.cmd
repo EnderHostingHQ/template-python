@@ -12,4 +12,9 @@ echo "Installing pre-commit and setting up hooks..."
 pip install pre-commit
 pre-commit install
 
+IF NOT EXIST .venv (
+    echo "Installing dependencies from requirements.txt..."
+    pip install -r requirements.txt
+)
+
 echo "Dependencies installed and pre-commit hooks configured."
